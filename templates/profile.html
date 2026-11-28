@@ -21,6 +21,7 @@
             {% endif %}
 
             <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                 <div class="mb-3">
                     <label class="form-label-civic">Username</label>
                     <input type="text" class="form-control form-control-civic bg-light" value="{{ user.username }}" disabled>

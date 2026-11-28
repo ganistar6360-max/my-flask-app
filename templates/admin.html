@@ -107,6 +107,7 @@
                                 {% if b.status == 'pending' %}
                                 <div class="d-flex gap-1">
                                     <form method="POST" action="/admin/approve/{{ b.id }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                                         <button type="submit" class="btn btn-sm btn-success" style="font-size:0.78rem;">
                                             <i class="fas fa-check me-1"></i> Approve
                                         </button>
@@ -136,6 +137,7 @@
                         <i class="fas fa-calendar-plus text-primary me-2"></i>Schedule Facility Servicing
                     </h5>
                     <form method="POST" action="/admin/schedule-maintenance">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                         <div class="mb-3">
                             <label class="form-label-civic">Facility</label>
                             <select name="hall_id" class="form-select form-control-civic" required>
@@ -206,6 +208,7 @@
                                         <td>
                                             {% if m.status == 'scheduled' %}
                                             <form method="POST" action="/admin/complete-maintenance/{{ m.id }}/{{ m.hall_id }}">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                                                 <button type="submit" class="btn btn-sm btn-outline-success">
                                                     Mark Completed
                                                 </button>
@@ -247,6 +250,7 @@
                         </div>
                         <p class="small text-muted mb-2">{{ h.location }} &bull; {{ h.capacity }} Seats</p>
                         <form method="POST" action="/admin/update-hall-status/{{ h.id }}" class="mt-auto pt-2 border-top">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                             <label class="form-label-civic" style="font-size:0.75rem;">Status:</label>
                             <div class="input-group input-group-sm">
                                 <select name="status" class="form-select form-control-civic">
@@ -307,6 +311,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content shadow">
             <form method="POST" id="rejectForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title fw-bold text-dark" style="font-size:1rem;">Decline Application</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
