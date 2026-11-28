@@ -338,6 +338,14 @@ function processPayment() {
         const form = document.createElement("form");
         form.method = "POST";
         form.action = "/pay-booking/" + activeBookingId;
+
+        // Add CSRF token for security
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "csrf_token";
+        input.value = "{{ csrf_token }}";
+        form.appendChild(input);
+
         document.body.appendChild(form);
         form.submit();
     }, 1200);

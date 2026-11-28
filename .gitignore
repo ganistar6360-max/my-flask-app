@@ -1,5 +1,26 @@
-﻿__pycache__/
+﻿# Python cache
+__pycache__/
 *.pyc
 *.pyo
-instance/
+*.pyd
+
+# Environment & secrets
 .env
+instance/
+
+# Database (do not track binary DB file)
+database/community_hall.db
+
+# Generated reports & PDFs
+*.pdf
+extracted_demo_report.txt
+generate_report.py
+build_full_30_page_report.py
+
+# Debug / temp scripts
+debug_session.py
+test_payment_flow.py
+
+# OS files
+.DS_Store
+Thumbs.db
