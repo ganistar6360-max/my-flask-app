@@ -594,6 +594,23 @@ def api_analytics():
 def not_found(e):
     return render_template("login.html", msg="404: The requested page was not found."), 404
 
+# ----------------- PWA ROUTES -----------------
+@app.route("/offline")
+def offline():
+    return render_template("offline.html")
+
+@app.route("/sw.js")
+def service_worker():
+    from flask import send_from_directory
+    return send_from_directory("static", "sw.js",
+                               mimetype="application/javascript")
+
+@app.route("/manifest.json")
+def manifest():
+    from flask import send_from_directory
+    return send_from_directory("static", "manifest.json",
+                               mimetype="application/json")
+
 if __name__ == "__main__":
     # Use DEBUG env var so production runs with debug=False
     debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() == "true"

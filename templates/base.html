@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -12,6 +12,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Leaflet CSS for Maps -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- PWA: Web App Manifest -->
+    <link rel="manifest" href="/static/manifest.json">
+    <!-- PWA: Theme color for browser chrome -->
+    <meta name="theme-color" content="#1e3a8a">
+    <!-- PWA: iOS support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HallBook">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192x192.png">
+    <!-- PWA: Windows tiles -->
+    <meta name="msapplication-TileImage" content="/static/icons/icon-144x144.png">
+    <meta name="msapplication-TileColor" content="#1e3a8a">
     <style>
         :root {
             --civic-navy: #1e3a8a;
@@ -450,5 +462,15 @@
 <!-- Leaflet JS for Maps -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 {% block scripts %}{% endblock %}
+<!-- PWA: Register Service Worker -->
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("/sw.js")
+        .then(function(reg) { console.log("SW registered:", reg.scope); })
+        .catch(function(err) { console.log("SW registration failed:", err); });
+    });
+  }
+</script>
 </body>
 </html>
