@@ -24,3 +24,18 @@ test_payment_flow.py
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Generated reports & PDFs
+*.pdf
+extracted_demo_report.txt
+generate_report.py
+build_full_30_page_report.py
+
+# Debug / temp scripts
+debug_session.py
+test_payment_flow.py
+
+# OS files
+.DS_Store
+Thumbs.db
