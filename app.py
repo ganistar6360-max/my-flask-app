@@ -75,6 +75,19 @@ def admin_required(f):
         return f(*args, **kwargs)
     return decorated
 
+def citizen_required(f):
+    """Ensure admin accounts stay in the Admin Panel and cannot access citizen booking pages."""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if "loggedin" not in session:
+            flash("Please sign in to access this page.", "warning")
+            return redirect(url_for("login"))
+        if session.get("is_admin"):
+            flash("Administrators manage facilities from the Admin Office.", "info")
+            return redirect(url_for("admin_panel"))
+        return f(*args, **kwargs)
+    return decorated
+
 # ----------------- AUTHENTICATION ROUTES -----------------
 @app.route("/")
 def index():
@@ -208,7 +221,7 @@ def dashboard():
     )
 
 @app.route("/halls")
-@login_required
+@citizen_required
 def view_halls():
     query = request.args.get("q", "").lower()
     capacity_filter = request.args.get("capacity", "")
@@ -231,7 +244,7 @@ def view_halls():
     return render_template("halls.html", halls=filtered_halls, query=query, capacity=capacity_filter)
 
 @app.route("/hall/<int:hall_id>")
-@login_required
+@citizen_required
 def hall_detail(hall_id):
     hall = db.get_hall_by_id(hall_id)
     if not hall:
@@ -244,7 +257,7 @@ def hall_detail(hall_id):
 
 # ----------------- BOOKING SYSTEM -----------------
 @app.route("/book/<int:hall_id>", methods=["GET", "POST"])
-@login_required
+@citizen_required
 def book_hall(hall_id):
     hall = db.get_hall_by_id(hall_id)
     if not hall:
@@ -320,13 +333,13 @@ def book_hall(hall_id):
     return render_template("book_hall.html", hall=hall, msg=msg, today=today_str)
 
 @app.route("/my-bookings")
-@login_required
+@citizen_required
 def my_bookings():
     user_bookings = db.get_bookings_by_user(session["user_id"])
     return render_template("my_bookings.html", bookings=user_bookings)
 
 @app.route("/cancel-booking/<int:booking_id>", methods=["POST"])
-@login_required
+@citizen_required
 def cancel_booking(booking_id):
     validate_csrf()
     b = db.get_booking_by_id(booking_id)
@@ -340,7 +353,7 @@ def cancel_booking(booking_id):
 
 # ----------------- DEMO PAYMENT GATEWAY -----------------
 @app.route("/pay-booking/<int:booking_id>", methods=["POST"])
-@login_required
+@citizen_required
 def pay_booking(booking_id):
     validate_csrf()
     booking = db.get_booking_by_id(booking_id)

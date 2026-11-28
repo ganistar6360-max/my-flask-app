@@ -385,7 +385,11 @@
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                         <li><h6 class="dropdown-header">Signed in as <strong>{{ session.get('username') }}</strong></h6></li>
                         <li><a class="dropdown-item" href="/profile"><i class="fas fa-id-badge text-muted me-2"></i>My Profile</a></li>
+                        {% if session.get('is_admin') %}
+                        <li><a class="dropdown-item" href="/admin"><i class="fas fa-shield-alt text-warning me-2"></i>Admin Office</a></li>
+                        {% else %}
                         <li><a class="dropdown-item" href="/my-bookings"><i class="fas fa-ticket-alt text-muted me-2"></i>My Reservations</a></li>
+                        {% endif %}
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item text-danger" href="/logout"><i class="fas fa-sign-out-alt me-2"></i>Sign Out</a></li>
                     </ul>
@@ -434,11 +438,13 @@
             <div class="col-6 col-md-3">
                 <h6 class="text-white fw-bold small text-uppercase mb-2">Quick Navigation</h6>
                 <ul class="list-unstyled small mb-0">
+                    {% if session.get('is_admin') %}
+                    <li class="mb-1"><a href="/admin"><i class="fas fa-angle-right me-1 text-warning"></i>Admin Review Panel</a></li>
+                    <li class="mb-1"><a href="/availability"><i class="fas fa-angle-right me-1 text-primary"></i>Master Schedule</a></li>
+                    {% else %}
                     <li class="mb-1"><a href="/halls"><i class="fas fa-angle-right me-1 text-primary"></i>Browse All Halls</a></li>
                     <li class="mb-1"><a href="/availability"><i class="fas fa-angle-right me-1 text-primary"></i>Live Slot Calendar</a></li>
                     <li class="mb-1"><a href="/my-bookings"><i class="fas fa-angle-right me-1 text-primary"></i>Check Booking Status</a></li>
-                    {% if session.get('is_admin') %}
-                    <li><a href="/admin"><i class="fas fa-angle-right me-1 text-warning"></i>Admin Review Panel</a></li>
                     {% endif %}
                 </ul>
             </div>
