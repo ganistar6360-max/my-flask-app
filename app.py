@@ -31,7 +31,9 @@ def generate_csrf_token():
 def validate_csrf():
     """Validate the submitted CSRF token against the one stored in the session."""
     token = request.form.get("csrf_token", "")
-    if not token or token != session.get("csrf_token"):
+    session_token = session.get("csrf_token")
+    if not token or token != session_token:
+        print(f"CSRF Validation Failed: Form Token='{token}', Session Token='{session_token}'")
         abort(403)  # Forbidden – likely a CSRF attempt
 
 @app.context_processor
@@ -337,9 +339,6 @@ def cancel_booking(booking_id):
     return redirect(url_for("my_bookings"))
 
 # ----------------- DEMO PAYMENT GATEWAY -----------------
-import random
-import string
-
 @app.route("/pay-booking/<int:booking_id>", methods=["POST"])
 @login_required
 def pay_booking(booking_id):
